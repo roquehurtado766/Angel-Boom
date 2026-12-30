@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Ángel Boom — VGA</title>
+
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="crt-on">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-group">
+        <img src="./icon-192.png" alt="Logo Ángel Boom" class="hud-logo" />
+        <span class="badge">NIV <strong id="hudLevel">1</strong>/50</span>
+        <span class="badge">PTS <strong id="hudScore">0</strong></span>
+        <span class="badge">REC <strong id="hudBest">0</strong></span>
+        <span class="badge">♥ <strong id="hudLives">5</strong></span>
+        <span class="badge" id="hudShield">ESC 0/3</span>
+      </div>
+      <div class="hud-progress">
+        <div class="bar-wrap"><div id="hudBar"></div></div>
+        <span id="hudDist">0%</span>
+      </div>
+      <div class="hud-actions">
+        <button type="button" id="btnLevels" class="hud-btn">NIVELES</button>
+        <button type="button" id="btnAudio" class="hud-btn">SFX: ON</button>
+        <button type="button" id="btnCrt" class="hud-btn">CRT: ON</button>
+        <button type="button" id="btnFull" class="hud-btn">FULL</button>
+        <button type="button" id="btnRestart" class="hud-btn">REINICIAR</button>
+      </div>
+    </div>
+
+    <div id="powersHud" aria-hidden="true"></div>
+
+    <div id="touchControls">
+      <div class="pad-left">
+        <button type="button" id="btnLeft" class="touch-btn">◀</button>
+        <button type="button" id="btnRight" class="touch-btn">▶</button>
+      </div>
+      <div class="pad-right">
+        <button type="button" id="btnA" class="touch-btn action-btn">A</button>
+        <button type="button" id="btnB" class="touch-btn action-btn">B</button>
+      </div>
+    </div>
+
+    <div id="overlay" class="overlay">
+      <div class="panel">
+        <img src="./icon-512.png" alt="Logo Ángel Boom" class="app-logo" />
+        <h1 class="title">ÁNGEL BOOM</h1>
+        <p class="subtitle">Edición VGA Horizontal • 50 Niveles • Resistencia 3 Impactos</p>
+        <div id="levelGrid" class="level-grid hidden"></div>
+        <div class="panel-buttons">
+          <button type="button" id="btnPlay" class="primary-btn">JUGAR</button>
+          <button type="button" id="btnToggleLevels" class="hud-btn">ELEGIR NIVEL</button>
+        </div>
+        <p class="hint">Teclado: A/D o ◀/▶ caminar • W/Espacio/A saltar • X/J/B disparar o patear</p>
+      </div>
+    </div>
+
+    <div id="rotateNotice" class="rotate-notice">
+      <div class="panel">
+        <img src="./icon-192.png" alt="Logo Ángel Boom" class="app-logo small" />
+        <h2>GIRA TU DISPOSITIVO</h2>
+        <p>Ángel Boom está bloqueado en pantalla horizontal fija.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js"></script>
+</body>
+</html>
